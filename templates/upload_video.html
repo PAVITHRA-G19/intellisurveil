@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Upload Video</title>
+    <style>
+     
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+* {
+
+  
+  font-family: "Poppins", sans-serif;
+}
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-image: url('static/index.jpg');
+            background-size: cover;    
+               }
+
+        .container {
+            background: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 400px;
+        }
+.containerser {
+        display: flex;
+    }
+
+    /* Sidebar styles */
+    .sidebar {
+        position: absolute;
+        top: 0px;
+        left: 10px;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .sidebar a {
+        text-decoration: none;
+        display: block;
+        padding: 10px;
+        color: #f0f0f0; /* White text color for sidebar links */
+        margin-bottom: 10px;
+        border-radius: 5px;
+       background-color: #0073e6;
+    }
+
+    .sidebar a:hover {
+        background-color: #2051cd; /* Official blue color for sidebar links on hover */
+    }
+
+    /* Content styles */
+    
+
+    /* Menu button styles */
+    #menuBtn {
+        background-color: #2f76e0;
+        color: #fff;
+        padding: 10px;
+        cursor: pointer;
+        border: none;
+        border-radius: 5px;
+        margin: 10px;
+        width: 80px;
+    }
+
+    	
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        input[type="file"] {
+            margin: 15px 0;
+            padding: 10px;
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #007BFF;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+      <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+         
+            <a href="/back"><i class="fas fa-home"> </i>Back</a>
+  
+        </div>
+
+    <div class="container">
+        <h2>Upload Video for Face Recognition</h2>
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="video" accept="video/*" required><br><br>
+            <button type="submit">Upload and Detect</button>
+        </form>
+        <a href="/view_detections">View Records</a>
+    </div>
+   
+    <script>
+        // JavaScript functions to show and close the image modal
+        function showImage(base64Image) {
+            var fullSizeImage = document.getElementById("fullSizeImage");
+            fullSizeImage.src = "data:image/jpeg;base64," + base64Image;
+            var modal = document.getElementById("imageModal");
+            modal.style.display = "block";
+        
+            // Add an event listener for the "keydown" event to close the modal on "Esc" key press
+            document.addEventListener("keydown", closeImageModalOnEsc);
+        }
+        
+        function closeImageModal() {
+            var modal = document.getElementById("imageModal");
+            modal.style.display = "none";
+        
+            // Remove the event listener for "Esc" key when the modal is closed
+            document.removeEventListener("keydown", closeImageModalOnEsc);
+        }
+        
+        // Function to close the modal on "Esc" key press
+        function closeImageModalOnEsc(event) {
+            if (event.key === "Escape") {
+                closeImageModal();
+            }
+        }
+        </script>>
+
+
+<!-- Add this script tag to include jQuery -->
+<script>
+    // JavaScript function to handle the click event of the "Accept" button
+    document.addEventListener("DOMContentLoaded", function() {
+        const acceptButtons = document.querySelectorAll(".accept-button");
+        acceptButtons.forEach(function(button) {
+            button.addEventListener("click", function() {
+                // Retrieve the data-id attribute containing the item ID
+                const itemId = button.getAttribute("data-id");
+
+                // Send a request to your server to retrieve data from the access_table
+                // You can use AJAX, fetch API, or any other method here to retrieve data
+
+                // Once you have the data, populate the input fields or perform actions
+                // For example, if you have an input field with ID "number" to populate:
+                const numberInput = document.querySelector("input[name='number']");
+                numberInput.value = itemId; // Populate the input field with the item ID
+            });
+        });
+    });
+</script>
+<script>
+    // JavaScript to toggle sidebar visibility
+    function toggleSidebar() {
+        var sidebar = document.getElementById('sidebar');
+        sidebar.style.display = (sidebar.style.display === 'none' || sidebar.style.display === '') ? 'block' : 'none';
+    }
+</script>
+</center>
+</body>
+</html>

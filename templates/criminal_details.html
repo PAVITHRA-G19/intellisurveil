@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Registration Page</title>
+  <!DOCTYPE html>
+  <html>
+  <head>
+    <title>Registration Page</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+                       @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+* {
+
+  
+  font-family: "Poppins", sans-serif;
+}
+      body {
+        background-image: url('static/index.jpg');
+          margin: 0;
+          padding: 0;
+      }
+  h1{
+    color: #fff;
+    font-size: 30px;
+  }
+      a {
+          text-decoration: none;
+          color: #007bff;
+      }
+  
+      a {
+        text-decoration: none;
+        padding: 10px 20px;
+        margin: 0 10px;
+        color: #fff; /* White text color for navbar links */
+        background-color: #0073e6; /* Official blue color for navbar links */
+        border-radius: 5px;
+    }
+
+    a:hover {
+        background-color: #0057b3; /* Darker blue on hover */
+    }
+
+    /* Content styles */
+    .content {
+        max-width: 400px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: rgba(255, 255, 255, 0.9); /* Semi-transparent white background */
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.3); /* Box shadow for content */
+    }
+  
+      .form {
+          max-width: 500px;
+          margin: 0 auto;
+          padding: 20px;
+          background-color: #ffffffd5;
+          border-radius: 5px;
+          box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+      }
+  
+      .form label {
+          font-weight: bold;
+          color: black;
+      }
+  
+      .form input[type="text"],
+      .form input[type="email"],
+      .form input[type="number"] {
+          width: 100%;
+          padding: 10px;
+          margin: 5px 0;
+          border: 1px solid #ccc;
+          border-radius: 5px;
+      }
+  
+      .form input[type="file"] {
+          margin-top: 5px;
+      }
+  
+      .form input[type="submit"] {
+          background-color: #007bff;
+          color: white;
+          padding: 10px 20px;
+          border: none;
+          border-radius: 5px;
+          cursor: pointer;
+          font-size: 16px;
+          margin-top: 10px;
+      }
+  
+      .form input[type="submit"]:hover {
+          background-color: #0056b3;
+      }
+      .container {
+        display: flex;
+    }
+
+    /* Sidebar styles */
+    .sidebar {
+        width: 200px;
+        
+        background-color: #faf9f9; /* Dark background color for sidebar */
+        padding: 20px;
+        display: none; /* Initially hidden */
+        height: 600px;
+    }
+
+    .sidebar a {
+        text-decoration: none;
+        display: block;
+        padding: 10px;
+        color: #f0f0f0; /* White text color for sidebar links */
+        margin-bottom: 10px;
+        border-radius: 5px;
+       background-color: #0073e6;
+    }
+
+    .sidebar a:hover {
+        background-color: #000000; /* Official blue color for sidebar links on hover */
+    }
+
+    /* Content styles */
+    
+
+    /* Menu button styles */
+    #menuBtn {
+      background-color: #2f76e0;
+      color: #fff;
+        padding: 10px;
+        cursor: pointer;
+        border: none;
+        border-radius: 5px;
+        margin: 10px;
+        width: 80px;
+    }
+    </style>
+    
+  </head>
+  <body>
+    
+    <div class="container">
+      <!-- Menu button to toggle sidebar -->
+      <button id="menuBtn" onclick="toggleSidebar()"><i class="fas fa-bars"></i> Menu</button>
+
+      <!-- Sidebar -->
+      <div class="sidebar" id="sidebar">
+   
+          <a href="/back"><i class="fas fa-home"> </i>Back </a>
+
+      </div>
+      </div>
+    
+    
+    
+    <center>
+    
+ 
+
+
+  
+
+        <h1>Registration Form</h1>
+      
+        <form class="form" action='/criminal_details' method="POST" enctype="multipart/form-data">
+
+            <table>
+                
+              <tr>
+                <td> <label><i class="fas fa-user"></i> Missing Person Name</label><br> </td>
+                <td> <input type="text" class="form-control" name="criminal_name"><br> </td>
+            </tr>
+            
+            <tr>
+                <td> <label><i class="fas fa-calendar-alt"></i> Missing Person DOB</label><br> </td>
+                <td> <input type="date" class="form-control" name="date"><br> </td>
+            </tr>
+            
+            <tr>
+                <td><label><i class="fas fa-hashtag"></i> Case No</label><br></td>
+                <td><input type="number" class="form-control" name="casename"><br></td>
+            </tr>
+            
+            <tr>
+                <td><label><i class="fas fa-map-marker-alt"></i> Address</label><br></td>
+                <td><input type="text" class="form-control" name="address"><br></td>
+            </tr>
+            
+            <tr>
+                <td><label><i class="fas fa-id-card"></i> ID Number</label></td>
+                <td><input type="text" class="form-control" name="id_number"><br></td>
+            </tr>
+            
+            <tr>
+                <td><label><i class="fas fa-file-image"></i> Upload picture1</label></td>  
+                <td><input type="file" name="image1"></td>
+            </tr>
+            <tr>
+              <td><label><i class="fas fa-file-image"></i> Upload picture2</label></td>  
+              <td><input type="file" name="image2"></td>
+          </tr>
+          <tr>
+            <td><label><i class="fas fa-file-image"></i> Upload picture3</label></td>  
+            <td><input type="file" name="image3"></td>
+        </tr>
+        <tr>
+          <td><label><i class="fas fa-file-image"></i> Upload picture4</label></td>  
+          <td><input type="file" name="image4"></td>
+      </tr>
+     
+            <!-- Repeat the above pattern for other file inputs -->
+            <tr>
+                <td><label><i class="fas fa-file"></i> FIR COPY</label></td>  
+                <td><input type="file" name="image5"></td>
+            </tr>
+                              
+                </table>  
+                <br>
+                <input type="submit"  value="Submit">
+            </form>
+          </center>
+  </body>
+  <script>
+    // JavaScript to toggle sidebar visibility
+    function toggleSidebar() {
+        var sidebar = document.getElementById('sidebar');
+        sidebar.style.display = (sidebar.style.display === 'none' || sidebar.style.display === '') ? 'block' : 'none';
+    }
+</script>
+  </html>
+  

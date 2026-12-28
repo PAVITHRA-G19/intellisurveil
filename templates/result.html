@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Missing Person Detection Result</title>
+    <style>
+                        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+* {
+
+  
+  font-family: "Poppins", sans-serif;
+}
+        body {
+            text-align: center;
+            padding: 30px;
+            background-image: url('static/index.jpg');
+            background-size: cover;
+        }
+        h1 {
+            color:red;
+        }
+	h2 {
+            color:red;
+        }
+        img {
+            max-width: 90%;
+            height: auto;
+            border: 5px solid #ccc;
+            border-radius: 10px;
+        }
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #007BFF;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        a:hover {
+            background: #0056b3;
+        }
+	p {
+            color:red;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>Recognition Result</h1>
+    <img src="{{ image_path }}" alt="Detected Image" style="width:500px;height:auto;"><br><br>
+
+    {% if label != "Unknown" and criminal_info %}
+        <h2>Missing Person Details</h2>
+        <p><strong>Name:</strong> {{ criminal_info[1] }}</p>
+        <p><strong>Date of Birth:</strong> {{ criminal_info[2] }}</p>
+        <p><strong>Address:</strong> {{ criminal_info[4] }}</p>
+        <p><strong>ID Number:</strong> {{ criminal_info[5] }}</p>
+    {% else %}
+        <h2>Person: Unknown</h2>
+    {% endif %}
+	
+	<a href="/image_s">Upload Another Image</a>
+
+</body>
+</html>

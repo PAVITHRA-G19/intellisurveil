@@ -1,0 +1,24 @@
+# Secrets
+.env
+
+# Database
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Face images and uploads - never commit images of real people
+image_folder/
+new/
+static/uploads/
+static/processed_videos/
+static/uploaded_image.jpg
+
+# Model weights (download separately, see README)
+*.dat
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/

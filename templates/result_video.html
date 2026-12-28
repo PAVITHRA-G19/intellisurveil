@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Detection Results</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #000000;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            max-width: 700px;
+            width: 90%;
+        }
+        h2 {
+            margin-top: 20px;
+            color: #333;
+        }
+        video {
+            max-width: 100%;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        p {
+            text-align: left;
+            margin: 8px 0;
+            padding: 0 20px;
+            color: #555;
+        }
+        a {
+            display: inline-block;
+            margin: 20px 0;
+            padding: 10px 20px;
+            background-color: #007BFF;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+        }
+        a:hover {
+            background-color: #0056b3;
+        }
+        .criminal-details {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        
+
+        {% if label != "Unknown" and criminal_info %}
+            <div class="criminal-details">
+                <h2>Missing Person Details</h2>
+                <p><strong>Name:</strong> {{ criminal_info[1] }}</p>
+                <p><strong>Date of Birth:</strong> {{ criminal_info[2] }}</p>
+                <p><strong>Address:</strong> {{ criminal_info[4] }}</p>
+                <p><strong>ID Number:</strong> {{ criminal_info[5] }}</p>
+            </div>
+        {% else %}
+            <div class="criminal-details">
+                <h2>Person: Unknown</h2>
+            </div>
+        {% endif %}
+
+        <a href="/upload_video">Upload Another Video</a>
+    </div>
+</body>
+</html>

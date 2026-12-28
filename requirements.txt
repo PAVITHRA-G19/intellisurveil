@@ -1,0 +1,9 @@
+Flask
+opencv-python
+numpy
+dlib
+mtcnn
+mediapipe
+gTTS
+playsound==1.2.2
+Werkzeug

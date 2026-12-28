@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Detection Records</title>
+    <style>
+                        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+* {
+
+  
+  font-family: "Poppins", sans-serif;
+}
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    <h1>Detected Missing Person Records</h1>
+
+    {% if detections %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Case ID</th>
+                    <th>Uploader</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for detection in detections %}
+                    <tr>
+                        <td>{{ detection[0] }}</td>
+                        <td>{{ detection[1] }}</td>
+                        <td>{{ detection[2] }}</td>
+                        <td>{{ detection[3] }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No detection records found.</p>
+    {% endif %}
+
+</body>
+</html>
